@@ -4,19 +4,20 @@
 from setuptools import setup, find_packages
 
 requirements = [
-    'Jinja2<=3.0.3',
-    'jsonschema==3.2.0',
-    'requests<=2.27.1',
+    'Jinja2<=3.1.6',
+    'jsonschema==4.26.0',
+    'requests<=2.34.2',
     'rfc3987<=1.3.8',  # For 'uri' format validation in jsonschema
-    'supervisor<=4.2.4',
+    'fqdn<=1.6.0',  # For 'hostname' format validation in jsonschema
+    'supervisor<=4.3.0',
     'tailer<=0.4.1',
-    'PyYAML<=6.0.1',
-    'diamond @ git+ssh://git@github.com/hostedgraphite/Diamond.git@master',
+    'PyYAML<=6.0.3',
+    'diamond @ git+ssh://git@github.com/hostedgraphite/Diamond.git@v6.0.0',
 ]
 
 setup(
     name='hg-agent-periodic',
-    version='2.0.0',
+    version='3.0.0',
     description='Periodic tasks script for the Hosted Graphite agent.',
     long_description='Periodic tasks script for the Hosted Graphite agent.',
     author='Metricfire',
@@ -30,7 +31,7 @@ setup(
         'bin/hg-agent-diamond-config',
     ],
     install_requires=requirements,
-    test_suite='tests',
+    python_requires='>=3.12',
     include_package_data=True,
     zip_safe=False,
     keywords='hg-agent-periodic',

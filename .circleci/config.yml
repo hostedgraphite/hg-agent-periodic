@@ -1,15 +1,13 @@
-version: 2.0
+version: 2.1
 jobs:
   test:
     docker:
-      - image: hostedgraphite/pythonbuild:focal_build3
+      - image: hostedgraphite/pythonbuild:noble_build312
     environment:
       CIRCLE_ARTIFACTS: /tmp/artifacts
     steps:
       - checkout
       - run: mkdir -p $CIRCLE_ARTIFACTS
-      - run: virtualenv periodic-env
-      - run: echo "source periodic-env/bin/activate" >> $BASH_ENV
       - run: make install
       - run: make test
       - run: make lint
@@ -22,7 +20,6 @@ jobs:
             - "/root/.cache"
 
 workflows:
-  version: 2
   default:
     jobs:
       - test
