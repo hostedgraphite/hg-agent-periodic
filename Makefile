@@ -1,5 +1,9 @@
 .PHONY: clean-pyc clean-build clean
 
+VENV ?= .venv
+PYTHON ?= python3.12
+VENV_PIP := $(VENV)/bin/pip
+
 help:
 	@echo "clean - remove all build, test, coverage and Python artifacts"
 	@echo "clean-build - remove build artifacts"
@@ -41,9 +45,7 @@ test:
 	tox
 
 coverage:
-	coverage run --source hg_agent_periodic -m unittest discover -s tests
-	coverage report -m
-	coverage html
+	tox -- --cov-report=term-missing
 
 release: clean
 	python3 setup.py --command-packages=stdeb.command sdist_dsc bdist_deb
@@ -53,5 +55,9 @@ dist: clean
 	python3 setup.py bdist_wheel
 	ls -l dist
 
-install: clean
-	pip install -r requirements.txt
+install: clean venv
+	$(VENV_PIP) install -r requirements.txt .
+
+venv:
+	$(PYTHON) -m venv $(VENV)
+	$(VENV_PIP) install --upgrade pip

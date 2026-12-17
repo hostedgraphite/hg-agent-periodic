@@ -164,7 +164,7 @@ def gen_diamond_config(context):
         template_data = f.read()
 
     template = env.from_string(template_data)
-    context['now'] = datetime.datetime.utcnow()
+    context['now'] = datetime.datetime.now(datetime.UTC).replace(tzinfo=None)
     return template.render(context)
 
 

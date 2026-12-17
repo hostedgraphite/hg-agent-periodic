@@ -8,9 +8,9 @@ import socket
 import textwrap
 import threading
 import unittest
+from unittest import mock
 
 import httmock
-import mock
 import requests
 import yaml
 
